@@ -1,0 +1,431 @@
+.interview-page {
+    min-height: 100vh;
+    width: 100%;
+    padding: 30px 35px;
+    box-sizing: border-box;
+    background:
+        radial-gradient(ellipse at 10% 10%, rgba(255, 45, 122, 0.18), transparent 40%),
+        radial-gradient(ellipse at 90% 80%, rgba(91, 75, 220, 0.20), transparent 40%),
+        #0b0b12;
+    color: #f4f5fa;
+}
+
+.interview-layout {
+    display: grid;
+    grid-template-columns: 220px 1px minmax(0, 1fr) 1px 260px;
+    gap: 20px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+/* LEFT NAVIGATION */
+
+.interview-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 650px;
+    padding: 24px 14px;
+    background: rgba(20, 23, 34, 0.75);
+    border: 1px solid #2b3040;
+    border-radius: 16px;
+
+    &__label {
+        color: #9299ad;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+    }
+
+    &__item {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        background: transparent;
+        color: #aeb4c5;
+        text-align: left;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.2s;
+
+        &:hover {
+            background: #222938;
+            color: #fff;
+        }
+
+        &--active {
+            background: rgba(255, 45, 122, 0.14);
+            border-color: rgba(255, 45, 122, 0.3);
+            color: #ff5c96;
+        }
+    }
+
+    &__download {
+        width: 100%;
+        margin-top: auto;
+        padding: 13px 10px;
+        border: none;
+        border-radius: 12px;
+        background: #ff2d7a;
+        color: white;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+
+        &:hover {
+            background: #e91e68;
+            transform: translateY(-2px);
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+}
+
+/* DIVIDERS */
+
+.interview-divider,
+.sidebar-divider {
+    width: 1px;
+    min-height: 100%;
+    background: #2b3040;
+}
+
+/* MAIN CONTENT */
+
+.interview-content {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    box-sizing: border-box;
+    background: rgba(19, 23, 32, 0.82);
+    border: 1px solid #2b3040;
+    border-radius: 16px;
+}
+
+.content-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+
+    h2 {
+        font-size: 24px;
+        font-weight: 600;
+        margin: 0;
+        color: #f4f5fa;
+    }
+
+    span {
+        color: #9299ad;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+}
+
+/* QUESTION LIST */
+
+.q-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.q-card {
+    width: 100%;
+    box-sizing: border-box;
+    background: #181d29;
+    border: 1px solid #2b3040;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.2s;
+
+    &:hover {
+        border-color: #ff2d7a;
+    }
+
+    &__header {
+        width: 100%;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 18px;
+        cursor: pointer;
+
+        &:hover {
+            background: #222938;
+        }
+    }
+
+    &__index {
+        color: #ff5c96;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    &__question {
+        flex: 1;
+        min-width: 0;
+        font-size: 15px;
+        line-height: 1.6;
+        color: #f4f5fa;
+    }
+
+    &__chevron {
+        color: #ff5c96;
+        font-size: 22px;
+        flex-shrink: 0;
+    }
+
+    &__body {
+        padding: 20px;
+        border-top: 1px solid #2b3040;
+        background: #131720;
+    }
+
+    &__section {
+        margin-bottom: 20px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        p {
+            color: #b4bac9;
+            line-height: 1.7;
+            margin-top: 10px;
+            white-space: pre-wrap;
+        }
+    }
+
+    &__tag {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 10px;
+        border-radius: 6px;
+
+        &--intention {
+            background: rgba(255, 45, 122, 0.14);
+            color: #ff5c96;
+        }
+
+        &--answer {
+            background: rgba(70, 190, 130, 0.14);
+            color: #70c99b;
+        }
+    }
+}
+
+/* RIGHT SIDEBAR */
+
+.interview-sidebar {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 35px;
+    padding: 24px 15px;
+    box-sizing: border-box;
+    background: rgba(20, 23, 34, 0.75);
+    border: 1px solid #2b3040;
+    border-radius: 16px;
+}
+
+/* MATCH SCORE */
+
+.match-score {
+    width: 100%;
+    text-align: center;
+
+    &__label {
+        color: #9299ad;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    &__ring {
+        width: 130px;
+        height: 130px;
+        box-sizing: border-box;
+        border: 8px solid #ff2d7a;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+        box-shadow: 0 0 22px rgba(255, 45, 122, 0.15);
+    }
+
+    &__value {
+        font-size: 36px;
+        font-weight: 700;
+    }
+
+    &__pct {
+        font-size: 16px;
+        color: #9299ad;
+        align-self: center;
+        margin-top: 12px;
+    }
+}
+
+/* SKILL GAPS */
+
+.skill-gaps {
+    width: 100%;
+
+    &__label {
+        font-size: 14px;
+        color: #9299ad;
+        margin-bottom: 15px;
+    }
+
+    &__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+.skill-tag {
+    background: rgba(255, 45, 122, 0.12);
+    color: #ff75a6;
+    border: 1px solid rgba(255, 45, 122, 0.3);
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+/* ROADMAP */
+
+.roadmap-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.roadmap-day {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background: #181d29;
+    border: 1px solid #2b3040;
+    border-radius: 12px;
+
+    span {
+        color: #ff5c96;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    h3 {
+        margin: 12px 0;
+        font-size: 18px;
+    }
+
+    ul {
+        padding-left: 20px;
+        color: #b4bac9;
+        line-height: 1.8;
+    }
+}
+
+/* LOADING */
+
+.loading-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0b0b12;
+    color: #f4f5fa;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .interview-page {
+        padding: 20px;
+    }
+
+    .interview-layout {
+        grid-template-columns: 160px 1px minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .interview-sidebar {
+        grid-column: 3;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .interview-layout > .interview-divider:last-of-type {
+        display: none;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .interview-page {
+        padding: 15px;
+    }
+
+    .interview-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .interview-nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: auto;
+
+        &__label {
+            grid-column: 1 / -1;
+        }
+
+        &__download {
+            grid-column: 1 / -1;
+            margin-top: 10px;
+        }
+    }
+
+    .interview-divider,
+    .sidebar-divider {
+        width: 100%;
+        min-height: 1px;
+        height: 1px;
+    }
+
+    .interview-content,
+    .interview-sidebar {
+        width: 100%;
+    }
+
+    .interview-sidebar {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .content-header h2 {
+        font-size: 19px;
+    }
+}
